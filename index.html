@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Privacy Policy for the TREXIMO app.">
-  <title>TREXIMO Privacy Policy</title>
+  <meta name="description" content="Development draft of the TREXIMO app privacy policy. Not a publishable legal policy.">
+  <title>TREXIMO Privacy Policy — Draft</title>
   <style>
     :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #202124; background: #fff; }
     body { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; line-height: 1.65; }
     h1, h2 { line-height: 1.25; }
     h1 { margin-bottom: .25rem; }
-    .updated { color: #5f6368; margin-top: 0; }
+    .notice { padding: 1rem; border: 1px solid #b3261e; border-radius: .5rem; background: #fceeee; color: #8c1d18; }
     a { color: #0759c7; }
   </style>
 </head>
 <body>
   <main>
-    <h1>TREXIMO Privacy Policy</h1>
-    <p class="updated">Last updated: December 16, 2026</p>
+    <h1>TREXIMO Privacy Policy — Draft</h1>
+    <p class="notice"><strong>This is a development draft, not a publishable legal policy.</strong> Replace the support-contact placeholder and have the final policy reviewed before a Play Store release.</p>
 
     <h2>Information the app uses</h2>
     <p>When you start an activity, TREXIMO requests Android location access to record GPS coordinates, timestamps, reported accuracy, and reported speed. It also stores the activity type, distance, and elapsed and moving times. Low-quality or implausible fixes are marked as filtered and are not added to distance.</p>
@@ -28,14 +28,17 @@
     <h2>Storage, backup, and sharing</h2>
     <p>Activity summaries and GPS samples are stored in an SQLite database in the app's private storage. The development build can back up a signed-in user's completed activity summary and accepted GPS route points to that user's private Firestore path. It asks after each finished run, and uploads only after confirmation. The profile also offers a manual backup for existing completed runs. After sign-in, the app restores completed backups from that user's private Firestore path to the device. Stable backup IDs prevent duplicate local copies. Restore requires a network connection and does not upload local activities by itself.</p>
     <p>Firebase Authentication and Firestore process account and backup data under Google's applicable terms and privacy documentation. Confirm the project's region, retention settings, and billing plan before release.</p>
-    <p>When a map is shown, MapLibre requests map styles and tiles from <a href="https://openfreemap.org/">OpenFreeMap</a> around the map center. Tile requests can reveal the approximate map area viewed and network metadata to that provider; TREXIMO does not send the recorded route as a map request. Review <a href="https://openfreemap.org/privacy/">OpenFreeMap's privacy policy</a>. Android and the device's location provider also process location to provide fixes; their handling is governed by their own policies and device settings.</p>
+    <p>When a map is shown, MapLibre requests map styles and tiles from <a href="https://openfreemap.org/">OpenFreeMap</a> around the map center. Tile requests can reveal the approximate map area viewed and network metadata to that provider; TREXIMO does not send the recorded route as a map request. Review <a href="https://openfreemap.org/privacy/">OpenFreeMap's privacy policy</a> before release. Android and the device's location provider also process location to provide fixes; their handling is governed by their own policies and device settings.</p>
     <p>Discarding an unfinished activity deletes its local record and samples. Deleting finished activities removes them from this device but does not remove their cloud backups. Deleting an account, after reauthentication, removes known Firestore activity and route-point data when cloud backup is enabled, then deletes the Firebase Authentication user. Account deletion does not delete local activity records; those can be removed separately in the app. If cloud rules prevent deletion, the app reports the error and does not proceed to delete the Authentication user.</p>
 
     <h2>Your choices</h2>
     <p>You can deny location access, stop an activity, or discard an unfinished activity. Without location access, recording cannot start. You can manage location access in Android settings. Cloud backup uploads only after you confirm them; you can decline each upload. You can sign out or request account deletion from the profile screen.</p>
 
     <h2>Contact</h2>
-    <p>For privacy questions or requests, contact <a href="mailto:treximo.contact@gmail.com">treximo.contact@gmail.com</a>.</p>
+    <p><strong>Support contact:</strong> replace this line with the publisher's monitored email or website before release.</p>
+
+    <h2>Release review required</h2>
+    <p>This draft describes the current implementation only and must be reconciled with the deployed Firebase configuration before publication. Review it again if maps, cloud backup, social sharing, analytics, diagnostics, or other SDKs change. The final Play Store Data safety declaration must reflect the shipped app, including all third-party SDK behavior.</p>
   </main>
 </body>
 </html>
